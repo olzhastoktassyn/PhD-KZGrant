@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PhD гранттары 2026–2027</title>
-<meta name="claude:search" content="Қазақстандағы докторантура (PhD) гранттарының базасы, 2026–2027 оқу жылы. Мамандық пен қаланы тізімнен таңдап, қай университетте қанша мемлекеттік грант бар екенін көруге болады. Екі бөлім: мамандық және университет. Ақ фон, қара мәтін, сары маркер.">
+<meta name="claude:search" content="Қазақстандағы докторантура (PhD) гранттарының базасы, 2026–2027 оқу жылы. Мамандық пен қаланы тізімнен таңдап, қай университетте қанша мемлекеттік грант бар екенін көруге болады. Үш бөлім: мамандық, университет, қала. Сары тақырып, ақ парақ, қара мәтін.">
 <meta name="description" content="Мамандығың мен қалаңды таңда: қай университетте қанша PhD гранты бар екенін көр. 2026–2027 оқу жылы.">
 <meta property="og:title" content="PhD гранттары 2026–2027"><meta property="og:description" content="Мамандығың мен қалаңды таңда: қай университетте қанша грант бар екенін көр."><meta property="og:type" content="website"><meta property="og:url" content="https://olzhastoktassyn.github.io/PhD-KZGrant/"><meta property="og:image" content="https://olzhastoktassyn.github.io/PhD-KZGrant/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
@@ -18,61 +18,68 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 mark{background:var(--y);color:#141414;padding:0 .12em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cd{font-weight:800;background:var(--y);color:#141414;padding:0 .32em;border-radius:4px;white-space:nowrap;display:inline-block}
 </style></head><body>
 <style>
-.top{padding-block:clamp(22px,4vw,44px) 18px}.top p{max-width:62ch;margin-top:12px;font-size:17px}
+.top{background:var(--y);color:#141414;padding-top:clamp(22px,4vw,44px)}
+.top h1{font-size:clamp(34px,6vw,56px)}
+.top p{max-width:70ch;text-wrap:balance;margin-top:10px;font-size:18px;line-height:1.4}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px;max-width:720px}
+.tabs button{border:0;background:#141414;color:#fff;padding:10px 6px;min-height:58px;font-weight:700;font-size:clamp(15px,4.1vw,18px);cursor:pointer;border-radius:12px 12px 0 0}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-5px}
 </style>
-<header class="w top"><h1>PhD гранттары <mark>2026–2027</mark></h1>
-<p>Мамандығың мен қалаңды таңда. Қай университетте қанша мемлекеттік грант бар екені бірден шығады.</p></header>
+<header class="top"><div class="w"><h1>PhD гранттары 2026–2027</h1>
+<p>Қай университетте, қай мамандыққа қанша мемлекеттік грант бар екенін тап.</p>
+<div class="tabs" role="tablist" aria-label="Неден бастап іздейсің?"><button role="tab" id="t-m" data-t="mamandyq">Мамандық</button><button role="tab" id="t-u" data-t="univer">Университет</button><button role="tab" id="t-q" data-t="qala">Қала</button></div></div></header>
 
 <style>
-.tabs{border-bottom:2px solid var(--ink)}
-.tabs div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.tabs button{border:0;background:none;padding:12px 4px;min-height:54px;font-weight:700;font-size:18px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--y);color:#141414}
-.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding-block:24px 56px}
-aside{align-self:start;position:sticky;top:20px;background:var(--soft);border-radius:12px;padding:16px 18px}
-aside h2{font-size:18px}
-aside ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-aside li{display:grid;grid-template-columns:32px 1fr;font-size:15px;line-height:1.4}
-aside li>b:first-child{font-size:26px;line-height:1;font-weight:800}
-aside p{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.4;color:var(--mut)}
-@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:16px}aside{position:static}}
-</style>
-<nav class="tabs"><div class="w" role="tablist" aria-label="Бөлімдер"><button role="tab" id="t-m" data-t="mamandyq">Мамандық</button><button role="tab" id="t-u" data-t="univer">Университет</button></div></nav>
-
-<div class="w grid"><aside><h2>Қалай қолдану керек?</h2><ol id="how"></ol><p><b>Нысаналы грант</b> – белгілі бір ұйымға арналған грант. Ол жалпы санның ішінде.</p></aside>
-<style>
-.ctl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
-.ctl label{font-weight:700;font-size:15px;display:grid;gap:6px}
-.ctl select{width:100%;min-height:54px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;font-weight:500;text-overflow:ellipsis;cursor:pointer}
-@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr)}}
-.rs{min-height:44px;margin-top:8px;border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:500}
-.sum{margin:18px 0 6px;border-top:2px solid var(--ink);padding-top:18px}
-.sum h2{font-size:clamp(21px,4.5vw,27px)}.sum p{margin-top:8px;font-size:18px}
-.cd{font-weight:800;background:var(--y);color:#141414;padding:0 .3em;border-radius:3px;white-space:nowrap;display:inline-block}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
-.it h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}.it h3 a{text-decoration:none}.it h3 a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px;padding-block:26px 56px}
+.lead{font-size:18px;line-height:1.45;margin-bottom:18px;max-width:60ch}
+.hint{background:var(--soft);border-radius:12px;padding:14px 16px;margin-bottom:18px;line-height:1.45}
+.hint button,.lk{border:0;background:none;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ctl{display:grid;gap:16px}
+.st{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start}
+.st>b{font-size:30px;line-height:1;font-weight:800}
+.st label,.st .lb{display:block;font-weight:700;font-size:17px;line-height:1.3;margin-bottom:8px;padding-top:4px}
+.st label i,.st .lb i{font-style:normal;font-weight:400;color:var(--mut)}
+.st select{width:100%;min-height:56px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px;font-weight:500;text-overflow:ellipsis;cursor:pointer}
+.st select.on{background:var(--y);color:#141414;border-color:#141414}
+.act{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 0 38px}
+.sum{margin-top:18px;border-top:3px solid var(--ink);padding:18px 0 8px;scroll-margin-top:8px}
+.sum h2{font-size:clamp(21px,4.6vw,28px)}.sum p{margin-top:8px;font-size:18px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start;position:relative}
+.it h3{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+.it h3 a{text-decoration:none}.it h3 a::after{content:"";position:absolute;inset:0}
+.it:hover h3 a{text-decoration:underline}
 .it small{display:block;font-size:14px;color:var(--mut);margin-top:3px}
 .num{text-align:end;font-size:28px;line-height:1;font-weight:800;letter-spacing:-.02em}.num span{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:3px}
 .tg{grid-column:1/-1;background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:8px;font-size:15px;line-height:1.4}
-.tg ul{list-style:none;margin:4px 0 0;padding:0}.tg li{display:grid;grid-template-columns:62px minmax(0,1fr);padding:4px 0}
-.none{padding:20px 0;font-size:17px}.ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ct button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:none;font-weight:700;cursor:pointer}
+.tg ul{list-style:none;margin:4px 0 0;padding:0}.tg li{display:grid;grid-template-columns:64px minmax(0,1fr);padding:4px 0}
+.none{padding:18px 0;font-size:17px}.ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ct button{min-height:46px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);font-weight:700;cursor:pointer}
+.ct button small{font-weight:500;font-size:14px;color:var(--mut);margin-inline-start:5px}
+.ct button[aria-pressed=true]{background:var(--y);color:#141414;border-color:#141414}.ct button[aria-pressed=true] small{color:#141414}
+aside{align-self:start;position:sticky;top:20px;background:var(--soft);border-radius:12px;padding:16px 18px}
+aside summary{font-weight:800;font-size:18px;cursor:pointer;min-height:28px}
+aside ol{margin:10px 0 0;padding-inline-start:22px;font-size:15px;line-height:1.45}aside li{margin-bottom:8px;padding-inline-start:4px}aside li::marker{font-weight:800}
+aside dl{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}dt{font-weight:700}dd{margin:0 0 8px;color:var(--mut)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}aside{position:static;grid-row:1}}
 </style>
-<main><div class="ctl"><label><span id="l1"></span><select id="a"></select></label><label><span>Қала</span><select id="c"></select></label></div><button class="rs" id="rs" hidden>Таңдауды тазалау</button><div id="out" aria-live="polite"></div></main></div>
+<div class="w grid"><main><div id="ui"></div><div id="out" aria-live="polite"></div></main>
+<aside><details id="gd"><summary>Қалай қолдану керек?</summary><ol id="how"></ol><dl><dt>Нысаналы грант</dt><dd>Белгілі бір ұйымға арналған грант. Жалпы санның ішінде.</dd><dt>Бейінді докторантура</dt><dd>Бөлек есептеледі, жалпы санға кірмейді.</dd></dl></details></aside></div>
 
 <style>
 .me{background:var(--y);color:#141414;padding-block:36px}
 .me .w{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center}
 .me img{width:96px;height:96px;border-radius:50%}
 .me p{margin-top:6px;max-width:56ch}
-.soc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.soc a{background:#141414;color:#fff;text-decoration:none;font-weight:700;min-height:48px;padding:12px 20px;border-radius:10px}
+.soc{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.soc a{background:#141414;color:#fff;text-decoration:none;font-weight:700;min-height:48px;padding:12px 10px;border-radius:12px;text-align:center}
 .src{padding-block:24px 40px;font-size:14px;color:var(--mut)}.src p{max-width:80ch;margin-bottom:8px}
 </style>
 <footer><div class="me"><div class="w"><img alt="Олжас Тоқтасын" src="data:image/jpeg;base64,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"><div><h2>Олжас Тоқтасын, PhD докторант</h2><p>Докторантура, ғылым және мақала туралы жазамын. Жаңа база шыққанда сол жерде айтамын.</p></div>
-<div class="soc"><a href="https://www.threads.com/@olzhastoktassyn">Threads</a><a href="https://www.instagram.com/olzhastoktassyn">Instagram</a><a href="https://www.tiktok.com/@olzhastoktassyn">TikTok</a></div></div></div>
+<div class="soc"><a href="https://t.me/olzhastoktassyn_phd" target="_blank" rel="noopener">Telegram</a><a href="https://www.threads.com/@olzhastoktassyn" target="_blank" rel="noopener">Threads</a><a href="https://www.instagram.com/olzhastoktassyn" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@olzhastoktassyn" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@olzhastoktassyn" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/olzhastoktassyn/" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
 <div class="w src"><p><b>База:</b> 2026–2027 оқу жылы. Жиналған күні: 25.12.2026.</p>
 <p><b>Дереккөз:</b> ҚР Ғылым және жоғары білім министрінің 2026 жылғы 10 шілдедегі <a href="https://adilet.zan.kz/kaz/docs/G26HN000330">№ 330 бұйрығы</a>.</p>
 <p>Назарбаев Университеті мен басқа министрліктердің гранттары (мысалы, медицина) бұл тізімге кірмейді. Бұл ресми сайт емес.</p></div></footer>
@@ -81,45 +88,58 @@ aside p{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-s
 <script>{
 const D=JSON.parse(document.getElementById('db').textContent),$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Қазақ әліпбиінің реті
 const AB='аәбвгғдеёжзийкқлмнңоөпрстуұүфхһцчшщъыіьэюя',key=s=>[...s.toLowerCase().replace(/[«»"]/g,'')].map(c=>{const i=AB.indexOf(c);return String.fromCharCode(i<0?c.charCodeAt(0):1000+i)}).join('');
-const az=(a,b)=>{const x=key(a.n),y=key(b.n);return x<y?-1:x>y?1:0};
-const S=Object.entries(D.g).map(([id,v])=>({id,n:v[0],p:v[1]})).sort(az),byC=Object.fromEntries(S.map(x=>[x.id,x]));
-const U=D.u.map((u,i)=>({id:'u'+(i+1),n:u.n,c:u.c,r:u.r,p:u.r.reduce((a,r)=>a+r[1],0)})).sort(az);
-const CT=Object.entries(D.cities).map(([id,n])=>({id,n})).sort(az),big=['almaty','astana','shymkent'];
-CT.sort((a,b)=>(big.indexOf(a.id)+4)%4-(big.indexOf(b.id)+4)%4||az(a,b));
-const HOW={mamandyq:['<b>«Мамандық»</b> тізімін бас та, өз мамандығыңды таңда.','<b>«Қала»</b> тізімінен қалаңды таңда. Қала маңызды болмаса, таңдамай-ақ қой.','Төменде <b>университеттер мен грант саны</b> шығады.'],
-univer:['<b>«Университет»</b> тізімін бас та, өзіңе керегін таңда.','Университетті білмесең, тек <b>қаланы</b> таңда.','Төменде <b>мамандықтар мен грант саны</b> шығады.']};
-let tab='mamandyq',sel='',city='';
-const rows=(code,ct)=>U.flatMap(u=>u.r.filter(r=>r[0]==code&&(!ct||u.c==ct)).map(r=>({u,r}))).sort((a,b)=>b.r[1]-a.r[1]||az(a.u,b.u));
-const letter=L=>{let o='',l='';for(const x of L){const c=x.n.replace(/[«»"]/g,'')[0].toUpperCase();if(c!=l){o+=(l?'</optgroup>':'')+`<optgroup label="${c}">`;l=c}o+=`<option value="${x.id}">${esc(x.n)}${tab=='mamandyq'?' – '+x.id:''}</option>`}return o+(l?'</optgroup>':'')};
-const extra=r=>{const t=r[3],k=t.reduce((a,x)=>a+x[0],0);return (t.length?`<div class="tg"><b>Оның ішінде нысаналы: ${k}</b><ul>${t.map(x=>`<li><b>${x[0]} грант</b><span>${esc(x[1])}</span></li>`).join('')}</ul></div>`:'')+(r[2]?`<div class="tg"><b>Бейінді докторантура:</b> қосымша ${r[2]} грант</div>`:'')};
-const num=n=>`<div class="num">${n}<span>грант</span></div>`,cd=c=>`<b class="cd">${c}</b> `;
-const item=(h,href,sub,n,x='')=>`<div class="it"><div><h3><a href="#${href}">${h}</a></h3>${sub?`<small>${sub}</small>`:''}</div>${num(n)}${x}</div>`;
-const cn=id=>D.cities[id],suf=()=>city?'-'+city:'';
-function cities(){const n={};if(tab=='mamandyq')(sel?rows(sel):U.map(u=>({u}))).forEach(x=>n[x.u.c]=(n[x.u.c]||0)+1);else U.forEach(u=>n[u.c]=(n[u.c]||0)+1);
-$('#c').innerHTML='<option value="">Барлық қала</option>'+CT.filter(x=>n[x.id]||x.id==city).map(x=>`<option value="${x.id}">${x.n} (${n[x.id]||0})</option>`).join('');$('#c').value=city}
-function draw(){for(const b of document.querySelectorAll('[role=tab]'))b.setAttribute('aria-selected',b.dataset.t==tab);
-const m=tab=='mamandyq';$('#how').innerHTML=HOW[tab].map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
-$('#l1').textContent=m?'Мамандық':'Университет';
-$('#a').innerHTML=`<option value="">${m?'Мамандықты таңда':'Университетті таңда'}</option>`+letter(m?S:U.filter(u=>!city||u.c==city||u.id==sel));$('#a').value=sel;cities();$('#rs').hidden=!sel&&!city;
-let h='';const where=city?cn(city):'Барлық қала';
-if(m&&sel){const x=byC[sel],L=rows(sel,city),t=L.reduce((a,z)=>a+z.r[1],0);
-h=`<div class="sum"><h2>${cd(x.id)}${esc(x.n)}</h2>`+(L.length?`<p>${where}: <b>${L.length} университет, ${t} грант</b></p></div>`+L.map(z=>item(esc(z.u.n),z.u.id,cn(z.u.c),z.r[1],extra(z.r))).join(''):`<p>${where}: бұл мамандыққа грант бөлінбеген.</p></div><div class="none">Мына қалаларда бар:<div class="ct">${CT.filter(c=>rows(sel,c.id).length).map(c=>`<button data-c="${c.id}">${c.n}</button>`).join('')}</div></div>`)}
-else if(m){const L=S.map(x=>({x,l:rows(x.id,city)})).filter(z=>z.l.length),t=L.reduce((a,z)=>a+z.l.reduce((s,q)=>s+q.r[1],0),0);
-h=`<div class="sum"><h2>Барлық мамандық, әліпби бойынша</h2><p>${where}: <b>${L.length} мамандық, ${t} грант</b></p></div>`+L.map(z=>item(cd(z.x.id)+esc(z.x.n),z.x.id+suf(),z.l.length+' университетте',z.l.reduce((s,q)=>s+q.r[1],0))).join('')}
-else if(sel){const u=U.find(x=>x.id==sel),L=[...u.r].sort((a,b)=>az(byC[a[0]],byC[b[0]]));
-h=`<div class="sum"><h2>${esc(u.n)}</h2><p>${cn(u.c)}: <b>${L.length} мамандық, ${u.p} грант</b></p></div>`+L.map(r=>item(cd(r[0])+esc(byC[r[0]].n),r[0],'',r[1],extra(r))).join('')}
-else{const L=U.filter(u=>!city||u.c==city);h=`<div class="sum"><h2>Барлық университет, әліпби бойынша</h2><p>${where}: <b>${L.length} университет, ${L.reduce((a,u)=>a+u.p,0)} грант</b></p></div>`+L.map(u=>item(esc(u.n),u.id,cn(u.c)+', '+u.r.length+' мамандық',u.p)).join('')}
+const az=(a,b)=>{const x=key(a.n),y=key(b.n);return x<y?-1:x>y?1:0},co=(a,b)=>a.id<b.id?-1:1,add=(L,f)=>L.reduce((a,x)=>a+f(x),0);
+// мамандықтар коды бойынша
+const S=Object.entries(D.g).map(([id,v])=>({id,n:v[0]})).sort(co),byC=Object.fromEntries(S.map(x=>[x.id,x]));
+const U=D.u.map((u,i)=>({id:'u'+(i+1),n:u.n,c:u.c,r:u.r})).sort(az),byU=Object.fromEntries(U.map(u=>[u.id,u]));
+const big=['almaty','astana','shymkent'],CT=Object.entries(D.cities).map(([id,n])=>({id,n,k:U.filter(u=>u.c==id).length})).sort((a,b)=>(big.indexOf(a.id)+4)%4-(big.indexOf(b.id)+4)%4||az(a,b)),cn=id=>D.cities[id];
+const find=(m,u,c)=>U.flatMap(x=>(u&&x.id!=u)||(c&&x.c!=c)?[]:x.r.filter(r=>!m||r[0]==m).map(r=>({u:x,m:byC[r[0]],p:r[1],r})));
+const T={mamandyq:{lead:'Мамандығыңды білесің бе? Осы жерден баста.',how:['Тізімнен мамандығыңды таңда. Тізім код бойынша тұр.','Қаласаң, қаланы да таңда.','Төменде университеттер мен грант саны шығады.']},
+univer:{lead:'Бір университет ұнай ма? Онда қандай гранттар барын көр.',how:['Тізімнен университетті таңда.','Төменде оның барлық мамандығы мен грант саны шығады.','Мамандықты бассаң, ол тағы қай жерде барын көресің.']},
+qala:{lead:'',how:['Тұратын қалаңды бас.','Сол қаладағы мамандықты немесе университетті таңда.','Төменде тек сол қаланың гранттары шығады.']}};
+let tab='mamandyq',m='',u='',c='',steps=0;
+const hs=(t,m,u,c)=>[t=='qala'?'qala':'',t=='qala'?c:'',m,u,t!='qala'?c:''].filter(Boolean).join('-')||t;
+const code=x=>`<b class="cd">${x.id}</b> `;
+const opt=(L,v,ph,f)=>`<option value="">${ph}</option>`+L.map(x=>`<option value="${x.id}"${x.id==v?' selected':''}>${esc(f(x))}</option>`).join('');
+const step=(n,id,label,o,v)=>`<div class="st"><b>${n}</b><div><label for="${id}">${label}</label><select id="${id}" class="${v?'on':''}">${o}</select></div></div>`;
+const sm=x=>x.id+' – '+x.n,ph={m:'Мамандықты таңда',u:'Университетті таңда',c:'Барлық қала'};
+const uniq=(L,k)=>[...new Set(L.map(x=>x[k]))];
+function ui(){let h='';
+if(tab=='mamandyq'){const cs=new Set((m?find(m):find()).map(x=>x.u.c));h=`<p class="lead">${T[tab].lead}</p><div class="ctl">`+step(1,'m','Мамандығыңды таңда',opt(S,m,ph.m,sm),m)+step(2,'c','Қалаңды таңда <i>(міндетті емес)</i>',opt(CT.filter(x=>cs.has(x.id)||x.id==c),c,ph.c,x=>x.n+' ('+new Set(find(m,'',x.id).map(z=>z.u)).size+' университет)'),c)+'</div>'}
+else if(tab=='univer')h=`<p class="lead">${T[tab].lead}</p><div class="ctl">`+step(1,'u','Университетті таңда',opt(U,u,ph.u,x=>x.n+' ('+cn(x.c)+')'),u)+'</div>';
+else{h=c?"":`<div class="hint"><b>Бұл бөлім кімге керек?</b> Өз қаласынан кеткісі келмейтіндерге. Қалаңды таңдасаң, тек сол қаладағы университеттер мен мамандықтар қалады.<br>Мысалы, Таразда тұрсаң: <button data-ex>Тараздағы гранттарды көру</button></div>`;h+=`<div class="ctl"><div class="st"><b>1</b><div><span class="lb">Қай қалада тұрасың? ${c?"":"<i>(жанында университет саны)</i>"}</span><div class="ct">${CT.filter(x=>!c||x.id==c).map(x=>`<button data-c="${x.id}" aria-pressed="${x.id==c}">${x.n}<small>${x.k}</small></button>`).join('')}${c?'<button data-oc>Басқа қала</button>':''}</div></div></div>`;
+if(c){const A=uniq(find('',u,c),'m').sort(co),B=uniq(find(m,'',c),'u').sort(az);h+=step(2,'m',`Мамандық бойынша сүз <i>(${cn(c)}: ${uniq(find('','',c),'m').length})</i>`,opt(A,m,'Барлық мамандық',sm),m)+step(3,'u',`Университет бойынша сүз <i>(${cn(c)}: ${uniq(find('','',c),'u').length})</i>`,opt(B,u,'Барлық университет',x=>x.n),u)}
+h+='</div>'}
+if(m||u||c)h+=`<div class="act">${steps?'<button class="lk" data-back>← Артқа</button>':''}<button class="lk" data-clr>Тазалау</button><button class="lk" data-copy>Сілтемені көшіру</button></div>`;
+$('#ui').innerHTML=h}
+const extra=r=>{const t=r[3];return (t.length?`<div class="tg"><b>Оның ішінде нысаналы: ${add(t,x=>x[0])}</b><ul>${t.map(x=>`<li><b>${x[0]} грант</b><span>${esc(x[1])}</span></li>`).join('')}</ul></div>`:'')+(r[2]?`<div class="tg"><b>Бейінді докторантура:</b> қосымша ${r[2]} грант</div>`:'')};
+const item=(h,href,sub,n,x='')=>`<div class="it"><div><h3>${href?`<a href="#${href}">${h}</a>`:h}</h3>${sub?`<small>${sub}</small>`:''}</div><div class="num">${n}<span>грант</span></div>${x}</div>`;
+const sum=(h,p)=>`<div class="sum" id="res"><h2>${h}</h2><p>${p}</p></div>`;
+const byP=(a,b)=>b.p-a.p||az(a.u,b.u);
+function out(){const L=find(m,u,c),t=add(L,x=>x.p),q=tab=='qala',nu=uniq(L,'u').length,nm=uniq(L,'m').length;let h='';
+if(q&&!c){$('#out').innerHTML='';return}
+if(m&&!u){const w=c?cn(c):'Барлық қала';
+h=L.length?sum(code(byC[m])+esc(byC[m].n),`${w}: <b>${nu} университет, ${t} грант</b>`)+L.sort(byP).map(x=>item(esc(x.u.n),q?hs('qala',m,x.u.id,c):x.u.id,q?'':cn(x.u.c),x.p,extra(x.r))).join(''):sum(code(byC[m])+esc(byC[m].n),`${w}: бұл мамандыққа грант бөлінбеген.`)+`<div class="none">Мына қалаларда бар:<div class="ct">${CT.filter(x=>find(m,'',x.id).length).map(x=>`<button data-c="${x.id}">${x.n}</button>`).join('')}</div></div>`}
+else if(u){h=sum(esc(byU[u].n),`${cn(byU[u].c)}: <b>${m?'':nm+' мамандық, '}${t} грант</b>`)+L.sort((a,b)=>co(a.m,b.m)).map(x=>item(code(x.m)+esc(x.m.n),q?(m?'':hs('qala',x.m.id,u,c)):x.m.id,'',x.p,extra(x.r))).join('')}
+else if(tab=='univer'){h=sum('Барлық университет',`<b>${nu} университет, ${t} грант</b>. Біреуін бас.`)+U.map(x=>item(esc(x.n),x.id,cn(x.c)+', '+x.r.length+' мамандық',add(x.r,r=>r[1]))).join('')}
+else{h=sum(q?cn(c)+' қаласындағы гранттар':'Мамандықтар, код бойынша',`${q||!c?'':cn(c)+': '}<b>${q?nu+' университет, ':''}${nm} мамандық, ${t} грант</b>`)+S.filter(x=>L.some(z=>z.m==x)).map(x=>{const l=L.filter(z=>z.m==x);return item(code(x)+esc(x.n),hs(tab,x.id,'',c),l.length+' университетте',add(l,z=>z.p))}).join('')}
 $('#out').innerHTML=h}
-const hash=()=>(sel||tab)+(tab=='mamandyq'||!sel?suf():'');
-function set(){try{history.replaceState(null,'','#'+hash())}catch{}draw()}
-function go(){const [h,c]=location.hash.slice(1).split('-');city=D.cities[c]?c:'';sel='';if(byC[h]){tab='mamandyq';sel=h}else if(U.some(u=>u.id==h)){tab='univer';sel=h;city=''}else tab=HOW[h]?h:'mamandyq';draw()}
-$('#a').onchange=e=>{sel=e.target.value;set()};
-$('#c').onchange=e=>{city=e.target.value;if(tab=='univer'&&sel&&city&&U.find(u=>u.id==sel).c!=city)sel='';set()};
-$('#rs').onclick=()=>{sel=city='';set()};
-$('.tabs').onclick=e=>{const t=e.target.dataset.t;if(t&&t!=tab){tab=t;sel='';set()}};
-$('#out').addEventListener('click',e=>{const c=e.target.dataset.c;if(c){city=c;set()}});
-addEventListener('hashchange',()=>{go();$('.tabs').scrollIntoView({block:'start'})});go();
+function draw(){for(const b of document.querySelectorAll('[role=tab]')){const on=b.dataset.t==tab;b.setAttribute('aria-selected',on)}
+$('#how').innerHTML=T[tab].how.map(t=>`<li>${t}</li>`).join('');ui();out()}
+function set(){steps++;try{history.pushState(null,'','#'+hs(tab,m,u,c))}catch{}draw()}
+function go(){const p=location.hash.slice(1).split('-');tab='mamandyq';m=u=c='';for(const x of p){if(T[x])tab=x;else if(byC[x])m=x;else if(byU[x])u=x;else if(D.cities[x])c=x}if(tab!='qala'&&u){tab='univer';m=c=''}if(tab=='qala'&&u&&c&&byU[u].c!=c)u='';draw()}
+const show=()=>$('#res')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('#ui').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id=='m')m=v;else if(id=='u')u=v;else if(id=='c')c=v;set();document.getElementById(id)?.focus({preventScroll:true});if(v&&(id!='m'||tab=='qala'||c))show()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t&&d.t!=tab){tab=d.t;m=u=c='';set()}
+else if(d.c){c=c==d.c&&tab=='qala'?'':d.c;if(tab=='qala')m=u='';set();if(c&&tab=='qala')$('#m')?.closest('.st').scrollIntoView({block:'nearest'})}
+else if('oc' in d){c=m=u='';set()}
+else if('ex' in d){c='taraz';m=u='';set();show()}
+else if('clr' in d){m=u=c='';set()}
+else if('back' in d)history.back();
+else if('copy' in d){const l=location.href;(navigator.clipboard?.writeText(l)||Promise.reject()).then(()=>b.textContent='Көшірілді',()=>b.textContent='Сілтеме мекенжай жолында')}});
+addEventListener('hashchange',()=>{steps++;go();show()});addEventListener('popstate',()=>go());
+$('#gd').open=innerWidth>820;go();if(m||u||c)show();
 }</script>
 </body></html>
